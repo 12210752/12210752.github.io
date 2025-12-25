@@ -1,0 +1,93 @@
+/* 基本樣式重置 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #fad0c4 0%, #a6c1ee 100%);
+    
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+/* 個人頭像 */
+.photo img {
+    width: 200px;         /* 設定寬度 */
+    height: 200px;        /* 設定高度 */
+    border-radius: 50%;   /* 變成圓形 */
+    object-fit: cover;    /* 裁切圖片中心，防止變形 */
+    display: block;
+    margin: 0 auto;       /* 置中 */
+}
+
+.name h1 {
+    margin-top: 20px;
+    letter-spacing: 2px;
+}
+
+.info {
+    margin: 15px 0 40px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* 作品集網格系統 */
+.works {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.work-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px; /* 圓角稍微加強一點更可愛 */
+    background: #fff;
+    aspect-ratio: 1 / 1;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* 淡淡的陰影 */
+}
+
+.work-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+/* 懸浮效果 (Overlay) */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none; /* 讓點擊可以穿透到下方的連結 */
+}
+
+.work-item:hover .overlay {
+    opacity: 1;
+}
+
+.work-item:hover img {
+    transform: scale(1.1);
+}
